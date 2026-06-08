@@ -3,8 +3,15 @@
 import { useState } from "react"
 import Link from "next/link"
 import { Store, Users, Package, ShoppingCart, TrendingUp, Plus, Search, Bell, Settings, LogOut, Menu, X, Eye, Edit, Trash2 } from "lucide-react"
+import { auth } from "@/src/auth";
+import { redirect } from "next/navigation";
 
-export default function SuperAdminDashboard() {
+export default async function SuperAdminDashboard() {
+   const session = await auth();
+
+  if (!session || session.user.role !== "SUPER_ADMIN") {
+    redirect("/login");
+  }
   const [sidebarOpen, setSidebarOpen] = useState(true)
 
   // Mock data
